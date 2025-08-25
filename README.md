@@ -1,38 +1,38 @@
-# django-todo
-A simple todo app built with django
+1- Clone this Pthon code in the machine
+# git clone repo link
 
-![todo App](https://raw.githubusercontent.com/shreys7/django-todo/develop/staticfiles/todoApp.png)
-### Setup
-To get this repository, run the following command inside your git enabled terminal
-```bash
-$ git clone https://github.com/shreys7/django-todo.git
-```
-You will need django to be installed in you computer to run this app. Head over to https://www.djangoproject.com/download/ for the download guide
+2- Create this  Dockerfile
+# vi Dockerfile
 
-Once you have downloaded django, go to the cloned repo directory and run the following command
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir django==3.2
+EXPOSE 8000
+CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
 
-```bash
-$ python manage.py makemigrations
-```
+3- Install Docker in your machine
+# apt-get install docker.io
 
-This will create all the migrations file (database migrations) required to run this App.
+4- Build the docker image from a Dockerfile
+# docker build -t todoappimage .
 
-Now, to apply this migrations run the following command
-```bash
-$ python manage.py migrate
-```
+5- Create,Run the Docker container and expose the port
+# docker run -p 8000:8000 -d dodoappimage
 
-One last step and then our todo App will be live. We need to create an admin user to run this App. On the terminal, type the following command and provide username, password and email for the admin user
-```bash
-$ python manage.py createsuperuser
-```
+6- The Python applicaion is deployed in the docker container
 
-That was pretty simple, right? Now let's make the App live. We just need to start the server now and then we can start using our simple todo App. Start the server by following command
+7- Can access the application with the help of below url
+http://4.240.89.129:8000
 
-```bash
-$ python manage.py runserver
-```
+8- After this automate the deployment process with the help of jenkins
 
-Once the server is hosted, head over to http://127.0.0.1:8000/todos for the App.
+9- Install the jenkins in machine
+# apt-get install jenkins
 
-Cheers and Happy Coding :)
+10- Create the job and add the github credentials in it
+
+11- configure the job and ADD the below command in Execure shell
+
+#docker build -t todoappimage .
+#docker run -p 8000:8000 -d todoappimage
